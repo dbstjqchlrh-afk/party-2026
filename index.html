@@ -33,12 +33,137 @@
       line-height: 1.45;
     }
 
+    /* =========================================================
+       로그인 화면 스타일
+       ========================================================= */
+    .login-wrapper {
+      min-height: calc(100vh - 32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .login-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .login-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .login-desc {
+      font-size: 13.5px;
+      color: var(--sub);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333d4b;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--primary);
+    }
+
+    .login-error {
+      display: none;
+      background: #fff0f1;
+      color: var(--danger);
+      border: 1px solid #ffd6d9;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-login:hover {
+      background: var(--primary-dark);
+    }
+
+    .login-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #8b95a1;
+    }
+
+    /* =========================================================
+       메인 투표 화면 스타일
+       ========================================================= */
     .container {
       max-width: 520px;
       margin: 0 auto;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .container.active {
+      display: flex;
     }
 
     .card {
@@ -54,8 +179,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .badge-live {
@@ -88,18 +214,24 @@
       50% { opacity: 0.35; }
     }
 
-    .btn-refresh {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--sub);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    .btn-refresh:active {
+    .btn-mini:active {
       background: var(--bg);
     }
 
@@ -110,7 +242,6 @@
       margin-bottom: 4px;
     }
 
-    /* 이스터에그 트리거: 티 나지 않도록 일반 텍스트와 동일하게 유지 */
     #easterEggTrigger {
       user-select: none;
       -webkit-user-select: none;
@@ -157,24 +288,27 @@
       border-radius: 999px;
     }
 
-    /* Name Input & Participants */
-    .name-row {
+    /* Logged-in Profile Box */
+    .logged-user-box {
       display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f8ff;
+      border: 1.5px solid #cde0ff;
+      border-radius: 12px;
+      padding: 11px 14px;
     }
 
-    input[type="text"] {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
+    .logged-user-name {
       font-size: 15px;
-      outline: none;
-      transition: border-color 0.15s;
+      font-weight: 800;
+      color: var(--primary-dark);
     }
 
-    input[type="text"]:focus {
-      border-color: var(--primary);
+    .logged-user-sub {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
     }
 
     .participants-wrap {
@@ -198,15 +332,13 @@
       border: 1px solid var(--border);
       background: #f9fafb;
       color: var(--text);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .chip.active {
+    .chip.me {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
@@ -563,7 +695,7 @@
       word-break: keep-all;
     }
 
-    /* Member Breakdown Cards */
+    /* Member Breakdown Cards (Easter Egg) */
     .member-grid {
       display: flex;
       flex-direction: column;
@@ -575,13 +707,6 @@
       border: 1px solid #edf0f5;
       border-radius: 12px;
       padding: 12px 13px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .member-box:hover {
-      border-color: #c5b8fb;
-      background: #f6f4ff;
     }
 
     .member-box-header {
@@ -595,18 +720,6 @@
       font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .member-edit-hint {
-      font-size: 11px;
-      color: #6b5ce7;
-      background: #ede9fe;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
     }
 
     .member-detail-row {
@@ -657,6 +770,7 @@
 
     /* Bottom Floating Action Bar */
     .floating-bar {
+      display: none;
       position: fixed;
       bottom: 0;
       left: 0;
@@ -666,6 +780,10 @@
       border-top: 1px solid var(--border);
       padding: 10px 14px;
       z-index: 100;
+    }
+
+    .floating-bar.active {
+      display: block;
     }
 
     .floating-inner {
@@ -736,28 +854,64 @@
 <body>
   <div class="toast" id="toast"></div>
 
-  <div class="container">
+  <!-- =========================================================
+       1. 초기 로그인 화면
+       ========================================================= -->
+  <div class="login-wrapper" id="loginScreen">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <div class="login-title">2026 연말 송년회 투표</div>
+      <p class="login-desc">사전에 등록된 이름(아이디)과 본인 휴대폰 번호 뒷자리 4자리를 입력해주세요.</p>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginIdInput">아이디 (이름)</label>
+          <input type="text" id="loginIdInput" placeholder="예: 조윤섭" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPwInput">비밀번호 (휴대폰 뒷자리 4글자)</label>
+          <input type="password" id="loginPwInput" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="current-password" required />
+        </div>
+
+        <div class="login-error" id="loginError">이름 또는 휴대폰 뒷자리 4자리가 일치하지 않습니다.</div>
+
+        <button type="submit" class="btn-login">입장하기</button>
+      </form>
+
+      <div class="login-hint">로그인 후 본인 일정과 메뉴만 등록·수정할 수 있습니다.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. 로그인 후 메인 투표 화면
+       ========================================================= -->
+  <div class="container" id="mainApp">
     <!-- Header -->
     <div class="card">
       <div class="header-top">
         <span class="badge-live" id="syncBadge"><span class="dot"></span><span id="syncText">실시간 동기화 중</span></span>
-        <button class="btn-refresh" onclick="fetchVotes(true)">↻ 새로고침</button>
+        <div class="header-actions">
+          <button type="button" class="btn-mini" onclick="fetchVotes(true)">↻ 새로고침</button>
+          <button type="button" class="btn-mini" onclick="logout()">로그아웃</button>
+        </div>
       </div>
       <h1><span id="easterEggTrigger">🎉</span> 2026 연말 송년회 투표</h1>
-      <p class="subtitle">이름을 입력하고 가능한 12월 날짜와 메뉴를 고른 뒤 하단 저장 버튼을 눌러주세요.</p>
+      <p class="subtitle">가능한 12월 날짜와 희망 메뉴를 고른 뒤 하단 저장 버튼을 눌러주세요.</p>
     </div>
 
-    <!-- Step 1: Participant -->
+    <!-- Step 1: Logged-in User & Participants Status -->
     <div class="card">
       <div class="sec-header">
-        <div class="sec-title"><span class="sec-step">1</span> 내 이름 입력</div>
-        <div class="sec-meta" id="totalParticipantsText">총 0명 참여</div>
+        <div class="sec-title"><span class="sec-step">1</span> 내 계정 확인</div>
+        <div class="sec-meta" id="totalParticipantsText">0 / 8명 완료</div>
       </div>
-      <div class="name-row">
-        <input type="text" id="nameInput" placeholder="예: 윤섭 (기존 투표 수정 시 본인 이름 클릭)" maxlength="15" />
+      <div class="logged-user-box">
+        <span class="logged-user-name" id="loggedUserDisplay">🙋‍♂️ -</span>
+        <span class="logged-user-sub">본인 투표만 수정 가능</span>
       </div>
       <div class="participants-wrap">
-        <div class="participants-label">현재 투표 완료한 친구들 (누르면 내 선택 불러오기):</div>
+        <div class="participants-label">현재 투표 완료한 친구들:</div>
         <div class="chip-list" id="participantChips">
           <span style="font-size:12.5px; color:#8b95a1;">아직 투표한 사람이 없습니다. 첫 번째로 등록해보세요!</span>
         </div>
@@ -789,7 +943,7 @@
       <div class="menu-grid" id="menuGrid"></div>
       <div class="custom-menu-row">
         <input type="text" id="customMenuInput" placeholder="직접 메뉴 추가 (예: 양꼬치, 참치회)" maxlength="20" />
-        <button class="btn-sub" onclick="addCustomMenu()">+ 추가</button>
+        <button type="button" class="btn-sub" onclick="addCustomMenu()">+ 추가</button>
       </div>
     </div>
 
@@ -835,25 +989,41 @@
     <!-- 공유 및 이미지 저장 카드 -->
     <div class="card">
       <div class="share-btns">
-        <button class="btn-outline" onclick="copyKakaoText()">📋 카톡 공유 텍스트 복사</button>
-        <button class="btn-outline" onclick="downloadSummaryImage()">🖼️ 결과 이미지 저장</button>
+        <button type="button" class="btn-outline" onclick="copyKakaoText()">📋 카톡 공유 텍스트 복사</button>
+        <button type="button" class="btn-outline" onclick="downloadSummaryImage()">🖼️ 결과 이미지 저장</button>
       </div>
     </div>
   </div>
 
   <!-- Bottom Save Bar -->
-  <div class="floating-bar">
+  <div class="floating-bar" id="floatingBar">
     <div class="floating-inner">
-      <button class="btn-delete" id="deleteBtn" style="display:none;" onclick="deleteMyVote()">내 투표 삭제</button>
-      <button class="btn-save" id="saveBtn" onclick="saveMyVote()">내 투표 저장하기 (실시간 반영)</button>
+      <button type="button" class="btn-delete" id="deleteBtn" style="display:none;" onclick="deleteMyVote()">내 투표 삭제</button>
+      <button type="button" class="btn-save" id="saveBtn" onclick="saveMyVote()">내 투표 저장하기 (실시간 반영)</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // [중요] 아래 따옴표 안에 Google Apps Script 배포 후 복사한 웹 앱 URL을 넣으세요!
+    // [설정 1] Google Apps Script 배포 후 복사한 웹 앱 URL을 아래에 넣으세요!
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgGObnKzgjpc0y0FlnmXrv38L0nLex1aZNukVe6ci74tOFFa8Yf2B-ANWSz7dAOclG/exec";
+
+    // =========================================================================
+    // [설정 2] 허용할 친구 아이디(이름)와 비밀번호(휴대폰 뒷자리 4글자)
+    // =========================================================================
+    const ALLOWED_USERS = {
+      "조윤섭": "1330",
+      "배재욱": "2290",
+      "서동현": "9842",
+      "김상규": "8470",
+      "강성규": "7102",
+      "하연수": "3674",
+      "조은호": "3348",
+      "박형배": "8555"
+    };
+
+    const SESSION_KEY = "party_2026_logged_user";
 
     const DEFAULT_MENUS = [
       "🐟 대방어 / 해산물",
@@ -872,6 +1042,67 @@
     let hasUnsavedChanges = false;
     let inspectedDate = null;
     let isSubmitting = false;
+
+    // =========================================================================
+    // 로그인 / 로그아웃 처리
+    // =========================================================================
+    function handleLogin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("loginIdInput").value.trim();
+      const pwVal = document.getElementById("loginPwInput").value.trim();
+      const errBox = document.getElementById("loginError");
+
+      if (Object.prototype.hasOwnProperty.call(ALLOWED_USERS, idVal) && ALLOWED_USERS[idVal] === pwVal) {
+        errBox.classList.remove("show");
+        sessionStorage.setItem(SESSION_KEY, idVal);
+        enterApp(idVal);
+      } else {
+        errBox.classList.add("show");
+        document.getElementById("loginPwInput").value = "";
+        document.getElementById("loginPwInput").focus();
+      }
+    }
+
+    function enterApp(userName) {
+      currentName = userName;
+      hasUnsavedChanges = false;
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").classList.add("active");
+      document.getElementById("floatingBar").classList.add("active");
+      document.getElementById("loggedUserDisplay").textContent = `🙋‍♂️ ${userName}님`;
+
+      const existing = serverVotes.find(v => v.name === userName);
+      draftDates = new Set(existing ? existing.dates : []);
+      draftMenus = new Set(existing ? existing.menus : []);
+
+      renderAll();
+      fetchVotes(false);
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      currentName = "";
+      draftDates.clear();
+      draftMenus.clear();
+      hasUnsavedChanges = false;
+
+      document.getElementById("loginIdInput").value = "";
+      document.getElementById("loginPwInput").value = "";
+      document.getElementById("loginError").classList.remove("show");
+
+      document.getElementById("mainApp").classList.remove("active");
+      document.getElementById("floatingBar").classList.remove("active");
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    // 페이지 로드 시 기존 로그인 세션 복구
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUser = sessionStorage.getItem(SESSION_KEY);
+      if (savedUser && Object.prototype.hasOwnProperty.call(ALLOWED_USERS, savedUser)) {
+        enterApp(savedUser);
+      }
+    });
 
     // =========================================================================
     // 이스터에그 로직: 상단 '🎉' 아이콘을 2.5초 안에 5번 연속 터치 시 토글
@@ -909,8 +1140,6 @@
       }
     }
 
-    const nameInput = document.getElementById("nameInput");
-
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -938,33 +1167,6 @@
       textEl.textContent = text;
     }
 
-    nameInput.addEventListener("input", () => {
-      const val = nameInput.value.trim();
-      currentName = val;
-      const existing = serverVotes.find(v => v.name === val);
-
-      if (existing && !hasUnsavedChanges) {
-        draftDates = new Set(existing.dates);
-        draftMenus = new Set(existing.menus);
-      } else if (!existing && !hasUnsavedChanges) {
-        draftDates.clear();
-        draftMenus.clear();
-      }
-      renderAll();
-    });
-
-    function selectParticipant(name) {
-      nameInput.value = name;
-      currentName = name;
-      hasUnsavedChanges = false;
-      const existing = serverVotes.find(v => v.name === name);
-      draftDates = new Set(existing ? existing.dates : []);
-      draftMenus = new Set(existing ? existing.menus : []);
-      renderAll();
-      showToast(`'${name}'님의 선택 내역을 불러왔습니다.`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     function getEffectiveVotes() {
       const list = serverVotes.map(v => ({
         name: v.name,
@@ -990,12 +1192,7 @@
 
     function toggleDate(dateStr) {
       inspectedDate = dateStr;
-      if (!currentName) {
-        nameInput.focus();
-        showToast("먼저 1번 칸에 본인 이름을 입력해주세요!");
-        renderAll();
-        return;
-      }
+      if (!currentName) return;
 
       if (draftDates.has(dateStr)) {
         draftDates.delete(dateStr);
@@ -1007,11 +1204,7 @@
     }
 
     function toggleMenu(menuName) {
-      if (!currentName) {
-        nameInput.focus();
-        showToast("먼저 1번 칸에 본인 이름을 입력해주세요!");
-        return;
-      }
+      if (!currentName) return;
 
       if (draftMenus.has(menuName)) {
         draftMenus.delete(menuName);
@@ -1037,8 +1230,6 @@
         draftMenus.add(formatted);
         hasUnsavedChanges = true;
         showToast(`'${formatted}' 추가 및 선택 완료!`);
-      } else {
-        showToast("메뉴가 추가되었습니다. 이름 입력 후 선택해주세요!");
       }
       renderAll();
     }
@@ -1048,6 +1239,7 @@
     });
 
     async function fetchVotes(manual = false) {
+      if (!currentName) return;
       if (!isUrlConfigured()) {
         updateSyncBadge("warn", "SCRIPT_URL 설정 필요");
         renderAll();
@@ -1087,12 +1279,7 @@
         alert("index.html 코드 상단의 SCRIPT_URL에 Google Apps Script 웹 앱 주소를 먼저 입력해주세요!");
         return;
       }
-      if (!currentName) {
-        nameInput.focus();
-        showToast("이름을 입력해주세요!");
-        return;
-      }
-      if (isSubmitting) return;
+      if (!currentName || isSubmitting) return;
 
       isSubmitting = true;
       const saveBtn = document.getElementById("saveBtn");
@@ -1162,7 +1349,7 @@
 
     function renderAll() {
       const votes = getEffectiveVotes();
-      renderParticipants(votes);
+      renderParticipants();
       renderCalendar(votes);
       renderMenus(votes);
       renderResultCards(votes);
@@ -1173,20 +1360,23 @@
       document.getElementById("myMenuCountText").textContent = `내 선택 ${draftMenus.size}개`;
     }
 
-    function renderParticipants(votes) {
-      document.getElementById("totalParticipantsText").textContent = `총 ${serverVotes.length}명 등록 완료`;
+    function renderParticipants() {
+      const totalAllowed = Object.keys(ALLOWED_USERS).length;
+      const completedVotes = serverVotes.filter(
+        v => (v.dates && v.dates.length > 0) || (v.menus && v.menus.length > 0)
+      );
+
+      document.getElementById("totalParticipantsText").textContent = `${completedVotes.length} / ${totalAllowed}명 완료`;
       const container = document.getElementById("participantChips");
 
-      if (serverVotes.length === 0) {
-        container.innerHTML = `<span style="font-size:12.5px; color:#8b95a1;">아직 등록된 투표가 없습니다. 첫 번째로 저장해보세요!</span>`;
+      if (completedVotes.length === 0) {
+        container.innerHTML = `<span style="font-size:12.5px; color:#8b95a1;">아직 투표 완료한 친구가 없습니다. 첫 번째로 등록해보세요!</span>`;
         return;
       }
 
-      container.innerHTML = serverVotes.map(v => {
-        const isActive = v.name === currentName;
-        return `<button type="button" class="chip ${isActive ? "active" : ""}" onclick="selectParticipant('${escapeHtml(v.name).replace(/'/g, "\\'")}')">
-          ${escapeHtml(v.name)} (${v.dates.length}일)
-        </button>`;
+      container.innerHTML = completedVotes.map(v => {
+        const isMe = v.name === currentName;
+        return `<span class="chip ${isMe ? "me" : ""}">${escapeHtml(v.name)}</span>`;
       }).join("");
     }
 
@@ -1397,13 +1587,11 @@
           });
           const datesText = sortedUserDates.length > 0 ? sortedUserDates.join(", ") : "미선택";
           const menusText = v.menus.length > 0 ? v.menus.join(", ") : "미선택";
-          const safeNameJs = escapeHtml(v.name).replace(/'/g, "\\'");
 
           return `
-            <div class="member-box" onclick="selectParticipant('${safeNameJs}')">
+            <div class="member-box">
               <div class="member-box-header">
                 <span class="member-name">🙋‍♂️ ${escapeHtml(v.name)}</span>
-                <span class="member-edit-hint">눌러서 수정</span>
               </div>
               <div class="member-detail-row">
                 <span class="member-detail-tag">📅 가능일(${sortedUserDates.length}일):</span>${escapeHtml(datesText)}
@@ -1511,9 +1699,8 @@
       showToast("🖼️ 카드형 결과 이미지가 저장되었습니다!");
     }
 
-    fetchVotes();
     setInterval(() => {
-      if (!isSubmitting) fetchVotes(false);
+      if (currentName && !isSubmitting) fetchVotes(false);
     }, 10000);
   </script>
 </body>
