@@ -110,6 +110,14 @@
       margin-bottom: 4px;
     }
 
+    /* 이스터에그 트리거: 티 나지 않도록 일반 텍스트와 동일하게 유지 */
+    #easterEggTrigger {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+      display: inline-block;
+    }
+
     .subtitle {
       font-size: 13.5px;
       color: var(--sub);
@@ -389,9 +397,7 @@
       cursor: pointer;
     }
 
-    /* =========================================================
-       구분된 실시간 집계 결과 카드 스타일
-       ========================================================= */
+    /* 구분된 실시간 집계 결과 카드 스타일 */
     .result-divider-title {
       display: flex;
       align-items: center;
@@ -427,6 +433,34 @@
 
     .result-card.member-card {
       border-top: 4px solid #7c5dfa;
+      display: none;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .result-card.member-card.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-hide-secret {
+      border: 1px solid #ddd6fe;
+      background: #f5f3ff;
+      color: #6d28d9;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
     }
 
     .rank-list {
@@ -709,7 +743,7 @@
         <span class="badge-live" id="syncBadge"><span class="dot"></span><span id="syncText">실시간 동기화 중</span></span>
         <button class="btn-refresh" onclick="fetchVotes(true)">↻ 새로고침</button>
       </div>
-      <h1>🎉 2026 연말 송년회 투표</h1>
+      <h1><span id="easterEggTrigger">🎉</span> 2026 연말 송년회 투표</h1>
       <p class="subtitle">이름을 입력하고 가능한 12월 날짜와 메뉴를 고른 뒤 하단 저장 버튼을 눌러주세요.</p>
     </div>
 
@@ -759,9 +793,7 @@
       </div>
     </div>
 
-    <!-- =====================================================
-         실시간 집계 결과 (카드별 분리 영역)
-         ===================================================== -->
+    <!-- 실시간 집계 결과 -->
     <div class="result-divider-title">📊 실시간 집계 결과</div>
 
     <!-- 결과 카드 1: 유력 날짜 TOP 3 -->
@@ -786,11 +818,14 @@
       </div>
     </div>
 
-    <!-- 결과 카드 3: 참여자별 투표 현황 -->
-    <div class="result-card member-card">
+    <!-- 결과 카드 3: 참여자별 투표 현황 (기본 숨김 - 이스터에그 전용) -->
+    <div class="result-card member-card" id="memberCardSection">
       <div class="sec-header">
         <div class="sec-title">👥 참여자별 선택 현황</div>
-        <div class="sec-meta" id="memberCardMeta" style="background:#ede9fe; color:#5b46e8;">총 0명</div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="sec-meta" id="memberCardMeta" style="background:#ede9fe; color:#5b46e8;">총 0명</div>
+          <button type="button" class="btn-hide-secret" onclick="toggleMemberCard(false)">숨기기</button>
+        </div>
       </div>
       <div id="memberCardsBody">
         <div class="empty-state">첫 번째로 투표를 저장하면 여기에 친구별 선택 내역이 카드로 정리됩니다.</div>
@@ -837,6 +872,42 @@
     let hasUnsavedChanges = false;
     let inspectedDate = null;
     let isSubmitting = false;
+
+    // =========================================================================
+    // 이스터에그 로직: 상단 '🎉' 아이콘을 2.5초 안에 5번 연속 터치 시 토글
+    // =========================================================================
+    let isMemberCardVisible = false;
+    let eggClickCount = 0;
+    let eggResetTimer = null;
+
+    document.getElementById("easterEggTrigger").addEventListener("click", () => {
+      eggClickCount++;
+      clearTimeout(eggResetTimer);
+
+      if (eggClickCount >= 5) {
+        eggClickCount = 0;
+        toggleMemberCard(!isMemberCardVisible);
+      } else {
+        eggResetTimer = setTimeout(() => {
+          eggClickCount = 0;
+        }, 2500);
+      }
+    });
+
+    function toggleMemberCard(show) {
+      isMemberCardVisible = show;
+      const card = document.getElementById("memberCardSection");
+      if (show) {
+        card.classList.add("visible");
+        showToast("🔓 참여자별 선택 현황이 열렸습니다.");
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      } else {
+        card.classList.remove("visible");
+        showToast("🔒 참여자별 선택 현황을 숨겼습니다.");
+      }
+    }
 
     const nameInput = document.getElementById("nameInput");
 
@@ -1312,7 +1383,7 @@
         }).join("") + `</div>`;
       }
 
-      // 3) 참여자별 선택 현황 카드
+      // 3) 참여자별 선택 현황 카드 (이스터에그로 열었을 때 표시)
       document.getElementById("memberCardMeta").textContent = `총 ${votes.length}명`;
       const memberBody = document.getElementById("memberCardsBody");
 
