@@ -6,7 +6,7 @@
   <title>2026 연말 송년회 일정 & 메뉴 투표</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f2f4f8;
       --card: #ffffff;
       --text: #191f28;
       --sub: #6b7684;
@@ -16,7 +16,6 @@
       --primary-light: #e8f3ff;
       --danger: #f04452;
       --success: #00b37e;
-      --gold: #ffb800;
       --radius: 16px;
     }
 
@@ -47,7 +46,7 @@
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
     }
 
     /* Header */
@@ -126,10 +125,10 @@
 
     .sec-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .sec-step {
@@ -143,8 +142,11 @@
 
     .sec-meta {
       font-size: 12.5px;
-      color: var(--sub);
-      font-weight: 600;
+      color: var(--primary-dark);
+      font-weight: 700;
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     /* Name Input & Participants */
@@ -387,20 +389,214 @@
       cursor: pointer;
     }
 
-    /* Summary Card */
-    .summary-box {
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 13px;
+    /* =========================================================
+       구분된 실시간 집계 결과 카드 스타일
+       ========================================================= */
+    .result-divider-title {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 8px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--sub);
+      margin: 6px 4px -2px;
     }
 
-    .summary-row strong {
+    .result-divider-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #dce1e8;
+    }
+
+    .result-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+      border: 1px solid var(--border);
+    }
+
+    .result-card.date-card {
+      border-top: 4px solid #3182f6;
+    }
+
+    .result-card.menu-card {
+      border-top: 4px solid #00b37e;
+    }
+
+    .result-card.member-card {
+      border-top: 4px solid #7c5dfa;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-item {
+      background: #f8fafc;
+      border: 1px solid #edf0f5;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rank-item.top1 {
+      background: #f3f8ff;
+      border-color: #cde0ff;
+    }
+
+    .result-card.menu-card .rank-item.top1 {
+      background: #effcf7;
+      border-color: #bcefdc;
+    }
+
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-medal {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #e5e8eb;
+      color: #333d4b;
+    }
+
+    .rank-item.top1 .rank-medal {
+      background: #ffb800;
+      color: #191f28;
+    }
+
+    .rank-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .rank-count {
+      font-size: 13px;
+      font-weight: 800;
       color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #d8e6fb;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .result-card.menu-card .rank-count {
+      color: #008a60;
+      border-color: #bfead9;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e5e8eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .result-card.menu-card .progress-fill {
+      background: var(--success);
+    }
+
+    .rank-voters {
+      font-size: 12.5px;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    /* Member Breakdown Cards */
+    .member-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .member-box {
+      background: #f8fafc;
+      border: 1px solid #edf0f5;
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .member-box:hover {
+      border-color: #c5b8fb;
+      background: #f6f4ff;
+    }
+
+    .member-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .member-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .member-edit-hint {
+      font-size: 11px;
+      color: #6b5ce7;
+      background: #ede9fe;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .member-detail-row {
+      font-size: 12.5px;
+      color: #4e5968;
+      margin-top: 3px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .member-detail-tag {
+      font-weight: 700;
+      color: #333d4b;
+      margin-right: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 13px;
+      color: #8b95a1;
+      background: #f8fafc;
+      border-radius: 11px;
+      border: 1px dashed #d5dbe3;
     }
 
     .share-btns {
@@ -410,14 +606,15 @@
     }
 
     .btn-outline {
-      padding: 11px 10px;
-      border-radius: 11px;
+      padding: 13px 10px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #fff;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
 
     .btn-outline:active {
@@ -562,16 +759,46 @@
       </div>
     </div>
 
-    <!-- Real-time Summary & Share -->
-    <div class="card">
+    <!-- =====================================================
+         실시간 집계 결과 (카드별 분리 영역)
+         ===================================================== -->
+    <div class="result-divider-title">📊 실시간 집계 결과</div>
+
+    <!-- 결과 카드 1: 유력 날짜 TOP 3 -->
+    <div class="result-card date-card">
       <div class="sec-header">
-        <div class="sec-title">📊 실시간 집계 요약</div>
+        <div class="sec-title">📅 유력 날짜 TOP 3</div>
+        <div class="sec-meta" id="dateCardMeta">집계 중</div>
       </div>
-      <div class="summary-box" id="summaryBox">
-        <div class="summary-row">📅 <strong>유력 날짜:</strong> 집계 대기 중</div>
-        <div class="summary-row">🍽️ <strong>인기 메뉴:</strong> 집계 대기 중</div>
-        <div class="summary-row">👥 <strong>참여 인원:</strong> 0명</div>
+      <div id="topDatesCardBody">
+        <div class="empty-state">아직 선택된 날짜가 없습니다.</div>
       </div>
+    </div>
+
+    <!-- 결과 카드 2: 인기 메뉴 TOP 3 -->
+    <div class="result-card menu-card">
+      <div class="sec-header">
+        <div class="sec-title">🍽️ 인기 메뉴 TOP 3</div>
+        <div class="sec-meta" id="menuCardMeta" style="background:#e6f9f3; color:#008a60;">집계 중</div>
+      </div>
+      <div id="topMenusCardBody">
+        <div class="empty-state">아직 선택된 메뉴가 없습니다.</div>
+      </div>
+    </div>
+
+    <!-- 결과 카드 3: 참여자별 투표 현황 -->
+    <div class="result-card member-card">
+      <div class="sec-header">
+        <div class="sec-title">👥 참여자별 선택 현황</div>
+        <div class="sec-meta" id="memberCardMeta" style="background:#ede9fe; color:#5b46e8;">총 0명</div>
+      </div>
+      <div id="memberCardsBody">
+        <div class="empty-state">첫 번째로 투표를 저장하면 여기에 친구별 선택 내역이 카드로 정리됩니다.</div>
+      </div>
+    </div>
+
+    <!-- 공유 및 이미지 저장 카드 -->
+    <div class="card">
       <div class="share-btns">
         <button class="btn-outline" onclick="copyKakaoText()">📋 카톡 공유 텍스트 복사</button>
         <button class="btn-outline" onclick="downloadSummaryImage()">🖼️ 결과 이미지 저장</button>
@@ -602,8 +829,8 @@
       "🍗 치킨 / 피자"
     ];
 
-    let serverVotes = []; // [{ name, dates: [], menus: [], updatedAt }]
-    let extraMenus = [];  // 사용자가 직접 추가한 메뉴 보관
+    let serverVotes = [];
+    let extraMenus = [];
     let currentName = "";
     let draftDates = new Set();
     let draftMenus = new Set();
@@ -640,7 +867,6 @@
       textEl.textContent = text;
     }
 
-    // 이름 입력 감지: 기존 투표자 이름과 일치하면 자동 로드
     nameInput.addEventListener("input", () => {
       const val = nameInput.value.trim();
       currentName = val;
@@ -665,9 +891,9 @@
       draftMenus = new Set(existing ? existing.menus : []);
       renderAll();
       showToast(`'${name}'님의 선택 내역을 불러왔습니다.`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // 서버 데이터 + 현재 작성 중인 내 변경사항 병합 계산
     function getEffectiveVotes() {
       const list = serverVotes.map(v => ({
         name: v.name,
@@ -750,7 +976,6 @@
       if (e.key === "Enter") addCustomMenu();
     });
 
-    // Google Sheets에서 최신 투표 목록 가져오기
     async function fetchVotes(manual = false) {
       if (!isUrlConfigured()) {
         updateSyncBadge("warn", "SCRIPT_URL 설정 필요");
@@ -766,7 +991,6 @@
         if (data.status === "ok" && Array.isArray(data.votes)) {
           serverVotes = data.votes;
 
-          // 현재 입력된 이름이 서버에 있고 아직 수정 중이 아니라면 동기화
           if (currentName && !hasUnsavedChanges) {
             const mine = serverVotes.find(v => v.name === currentName);
             if (mine) {
@@ -787,7 +1011,6 @@
       }
     }
 
-    // 내 투표 저장 (Google Sheets POST)
     async function saveMyVote() {
       if (!isUrlConfigured()) {
         alert("index.html 코드 상단의 SCRIPT_URL에 Google Apps Script 웹 앱 주소를 먼저 입력해주세요!");
@@ -836,7 +1059,6 @@
       }
     }
 
-    // 내 투표 삭제
     async function deleteMyVote() {
       if (!currentName || isSubmitting) return;
       if (!confirm(`'${currentName}'님의 투표 기록을 삭제할까요?`)) return;
@@ -872,7 +1094,7 @@
       renderParticipants(votes);
       renderCalendar(votes);
       renderMenus(votes);
-      renderSummary(votes);
+      renderResultCards(votes);
 
       const existsOnServer = serverVotes.some(v => v.name === currentName);
       document.getElementById("deleteBtn").style.display = existsOnServer ? "block" : "none";
@@ -901,7 +1123,6 @@
       const grid = document.getElementById("calendarGrid");
       const dows = ["일", "월", "화", "수", "목", "금", "토"];
 
-      // 날짜별 참여자 맵핑
       const dateMap = {};
       let maxCount = 0;
 
@@ -920,7 +1141,6 @@
         return `<div class="cal-dow ${cls}">${d}</div>`;
       }).join("");
 
-      // 2026년 12월 1일은 화요일 (요일 인덱스 2)
       const firstDayOfWeek = new Date(2026, 11, 1).getDay();
       for (let i = 0; i < firstDayOfWeek; i++) {
         html += `<div class="cal-cell empty"></div>`;
@@ -941,7 +1161,6 @@
         if (count > 0) classes.push("has-votes");
         if (isMine) classes.push("mine");
 
-        // 인원 비례 히트맵 배경색
         let bgStyle = "";
         if (count > 0 && votes.length > 0) {
           const ratio = count / votes.length;
@@ -961,7 +1180,6 @@
 
       grid.innerHTML = html;
 
-      // 선택한 날짜 상세 표시
       const inspector = document.getElementById("dateInspector");
       if (inspectedDate) {
         const dayNum = Number(inspectedDate.split("-")[2]);
@@ -1004,58 +1222,156 @@
       }).join("");
     }
 
-    function getAggregatedSummary(votes) {
-      const dateCounts = {};
-      const menuCounts = {};
+    function formatShortDate(dStr) {
       const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      const day = Number(dStr.split("-")[2]);
+      const dow = dows[new Date(2026, 11, day).getDay()];
+      return `12월 ${day}일 (${dow})`;
+    }
 
+    function renderResultCards(votes) {
+      const totalPeople = votes.length;
+
+      // 1) 날짜별 집계
+      const dateVotersMap = {};
       votes.forEach(v => {
         v.dates.forEach(d => {
-          dateCounts[d] = (dateCounts[d] || 0) + 1;
-        });
-        v.menus.forEach(m => {
-          menuCounts[m] = (menuCounts[m] || 0) + 1;
+          if (!dateVotersMap[d]) dateVotersMap[d] = [];
+          dateVotersMap[d].push(v.name);
         });
       });
 
-      const sortedDates = Object.entries(dateCounts)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const sortedDates = Object.entries(dateVotersMap)
+        .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 
-      const sortedMenus = Object.entries(menuCounts)
-        .sort((a, b) => b[1] - a[1]);
+      document.getElementById("dateCardMeta").textContent =
+        sortedDates.length > 0 ? `최다 ${sortedDates[0][1].length}명 가능` : "집계 대기";
 
-      const formatDateLabel = ([dStr, cnt]) => {
-        const day = Number(dStr.split("-")[2]);
-        const dow = dows[new Date(2026, 11, day).getDay()];
-        return `12/${day}(${dow}) ${cnt}명`;
-      };
+      const topDatesBody = document.getElementById("topDatesCardBody");
+      if (sortedDates.length === 0) {
+        topDatesBody.innerHTML = `<div class="empty-state">달력에서 가능한 날짜를 선택하면 순위가 표시됩니다.</div>`;
+      } else {
+        const medals = ["👑 1위", "🥈 2위", "🥉 3위"];
+        topDatesBody.innerHTML = `<div class="rank-list">` + sortedDates.slice(0, 3).map(([dStr, voters], idx) => {
+          const pct = totalPeople > 0 ? Math.round((voters.length / totalPeople) * 100) : 0;
+          return `
+            <div class="rank-item ${idx === 0 ? "top1" : ""}">
+              <div class="rank-top">
+                <div class="rank-left">
+                  <span class="rank-medal">${medals[idx]}</span>
+                  <span class="rank-label">${formatShortDate(dStr)}</span>
+                </div>
+                <span class="rank-count">${voters.length}명 / ${totalPeople}명</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="rank-voters">가능한 친구: ${voters.map(escapeHtml).join(", ")}</div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      // 2) 메뉴별 집계
+      const menuVotersMap = {};
+      votes.forEach(v => {
+        v.menus.forEach(m => {
+          if (!menuVotersMap[m]) menuVotersMap[m] = [];
+          menuVotersMap[m].push(v.name);
+        });
+      });
+
+      const sortedMenus = Object.entries(menuVotersMap)
+        .sort((a, b) => b[1].length - a[1].length);
+
+      document.getElementById("menuCardMeta").textContent =
+        sortedMenus.length > 0 ? `1위 ${sortedMenus[0][1].length}표` : "집계 대기";
+
+      const topMenusBody = document.getElementById("topMenusCardBody");
+      if (sortedMenus.length === 0) {
+        topMenusBody.innerHTML = `<div class="empty-state">원하는 음식을 선택하면 인기 순위가 표시됩니다.</div>`;
+      } else {
+        const medals = ["👑 1위", "🥈 2위", "🥉 3위"];
+        topMenusBody.innerHTML = `<div class="rank-list">` + sortedMenus.slice(0, 3).map(([menuName, voters], idx) => {
+          const pct = totalPeople > 0 ? Math.round((voters.length / totalPeople) * 100) : 0;
+          return `
+            <div class="rank-item ${idx === 0 ? "top1" : ""}">
+              <div class="rank-top">
+                <div class="rank-left">
+                  <span class="rank-medal">${medals[idx]}</span>
+                  <span class="rank-label">${escapeHtml(menuName)}</span>
+                </div>
+                <span class="rank-count">${voters.length}표</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="rank-voters">선택한 친구: ${voters.map(escapeHtml).join(", ")}</div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      // 3) 참여자별 선택 현황 카드
+      document.getElementById("memberCardMeta").textContent = `총 ${votes.length}명`;
+      const memberBody = document.getElementById("memberCardsBody");
+
+      if (votes.length === 0) {
+        memberBody.innerHTML = `<div class="empty-state">투표한 친구들의 날짜·메뉴 선택 내역이 카드별로 정리됩니다.</div>`;
+      } else {
+        memberBody.innerHTML = `<div class="member-grid">` + votes.map(v => {
+          const sortedUserDates = [...v.dates].sort().map(d => {
+            const day = Number(d.split("-")[2]);
+            return `12/${day}`;
+          });
+          const datesText = sortedUserDates.length > 0 ? sortedUserDates.join(", ") : "미선택";
+          const menusText = v.menus.length > 0 ? v.menus.join(", ") : "미선택";
+          const safeNameJs = escapeHtml(v.name).replace(/'/g, "\\'");
+
+          return `
+            <div class="member-box" onclick="selectParticipant('${safeNameJs}')">
+              <div class="member-box-header">
+                <span class="member-name">🙋‍♂️ ${escapeHtml(v.name)}</span>
+                <span class="member-edit-hint">눌러서 수정</span>
+              </div>
+              <div class="member-detail-row">
+                <span class="member-detail-tag">📅 가능일(${sortedUserDates.length}일):</span>${escapeHtml(datesText)}
+              </div>
+              <div class="member-detail-row">
+                <span class="member-detail-tag">🍽️ 희망메뉴:</span>${escapeHtml(menusText)}
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+    }
+
+    function getSummaryData(votes) {
+      const dateCounts = {};
+      const menuCounts = {};
+      votes.forEach(v => {
+        v.dates.forEach(d => { dateCounts[d] = (dateCounts[d] || 0) + 1; });
+        v.menus.forEach(m => { menuCounts[m] = (menuCounts[m] || 0) + 1; });
+      });
+
+      const sortedDates = Object.entries(dateCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const sortedMenus = Object.entries(menuCounts).sort((a, b) => b[1] - a[1]);
 
       return {
         topDatesText: sortedDates.length > 0
-          ? sortedDates.slice(0, 3).map(formatDateLabel).join(", ")
+          ? sortedDates.slice(0, 3).map(([d, c]) => `${formatShortDate(d)} (${c}명)`).join(" / ")
           : "아직 없음",
         topMenusText: sortedMenus.length > 0
-          ? sortedMenus.slice(0, 3).map(([m, c]) => `${m}(${c}표)`).join(", ")
+          ? sortedMenus.slice(0, 3).map(([m, c]) => `${m} (${c}표)`).join(" / ")
           : "아직 없음",
-        namesText: votes.length > 0
-          ? votes.map(v => v.name).join(", ")
-          : "없음",
+        namesText: votes.length > 0 ? votes.map(v => v.name).join(", ") : "없음",
         totalCount: votes.length
       };
     }
 
-    function renderSummary(votes) {
-      const s = getAggregatedSummary(votes);
-      document.getElementById("summaryBox").innerHTML = `
-        <div class="summary-row">📅 <strong>유력 날짜 TOP3:</strong> ${escapeHtml(s.topDatesText)}</div>
-        <div class="summary-row">🍽️ <strong>인기 메뉴 TOP3:</strong> ${escapeHtml(s.topMenusText)}</div>
-        <div class="summary-row">👥 <strong>참여 인원 (${s.totalCount}명):</strong> ${escapeHtml(s.namesText)}</div>
-      `;
-    }
-
     function copyKakaoText() {
       const votes = getEffectiveVotes();
-      const s = getAggregatedSummary(votes);
+      const s = getSummaryData(votes);
       const text = [
         `[🎉 2026 연말 송년회 투표 현황]`,
         `👥 참여자(${s.totalCount}명): ${s.namesText}`,
@@ -1074,63 +1390,56 @@
 
     function downloadSummaryImage() {
       const votes = getEffectiveVotes();
-      const s = getAggregatedSummary(votes);
+      const s = getSummaryData(votes);
 
       const canvas = document.createElement("canvas");
       const scale = 2;
-      const w = 680;
-      const h = 420;
+      const w = 700;
+      const h = 480;
       canvas.width = w * scale;
       canvas.height = h * scale;
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
 
-      // Background
-      ctx.fillStyle = "#f4f6fb";
+      ctx.fillStyle = "#f2f4f8";
       ctx.fillRect(0, 0, w, h);
 
-      // Card
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.roundRect(24, 24, w - 48, h - 48, 20);
-      ctx.fill();
-
-      ctx.fillStyle = "#3182f6";
-      ctx.font = "bold 15px sans-serif";
-      ctx.fillText("2026 YEAR-END PARTY VOTE", 52, 68);
-
       ctx.fillStyle = "#191f28";
-      ctx.font = "bold 28px sans-serif";
-      ctx.fillText("2026 연말 송년회 실시간 집계 결과", 52, 108);
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("🎉 2026 연말 송년회 실시간 투표 결과", 32, 54);
 
-      ctx.strokeStyle = "#e5e8eb";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(52, 132);
-      ctx.lineTo(w - 52, 132);
-      ctx.stroke();
+      const drawSubCard = (y, accentColor, title, value) => {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(28, y, w - 56, 108, 16);
+        ctx.fill();
 
-      const drawRow = (y, label, val) => {
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.roundRect(28, y, 8, 108, [16, 0, 0, 16]);
+        ctx.fill();
+
         ctx.fillStyle = "#6b7684";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText(label, 52, y);
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillText(title, 54, y + 36);
+
         ctx.fillStyle = "#191f28";
         ctx.font = "bold 18px sans-serif";
-        ctx.fillText(val.length > 36 ? val.slice(0, 36) + "..." : val, 52, y + 28);
+        const trimmed = value.length > 40 ? value.slice(0, 40) + "..." : value;
+        ctx.fillText(trimmed, 54, y + 74);
       };
 
-      drawRow(172, "📅 유력 날짜 TOP 3", s.topDatesText);
-      drawRow(246, "🍽️ 인기 메뉴 TOP 3", s.topMenusText);
-      drawRow(320, `👥 현재 참여 완료 (${s.totalCount}명)`, s.namesText);
+      drawSubCard(82, "#3182f6", "📅 유력 날짜 TOP 3", s.topDatesText);
+      drawSubCard(206, "#00b37e", "🍽️ 인기 메뉴 TOP 3", s.topMenusText);
+      drawSubCard(330, "#7c5dfa", `👥 현재 참여 완료 (${s.totalCount}명)`, s.namesText);
 
       const link = document.createElement("a");
       link.download = "2026_송년회_투표현황.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-      showToast("🖼️ 결과 요약 이미지가 저장되었습니다!");
+      showToast("🖼️ 카드형 결과 이미지가 저장되었습니다!");
     }
 
-    // 초기 데이터 로드 + 10초마다 자동 동기화
     fetchVotes();
     setInterval(() => {
       if (!isSubmitting) fetchVotes(false);
